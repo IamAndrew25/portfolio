@@ -14,7 +14,7 @@ export interface Project {
     readonly publication: "draft" | "published";
     readonly status: "maintained" | "in-progress";
     readonly category: "ai" | "software";
-    readonly visual: "voice" | "vision" | "architecture" | "rag" | "review";
+    readonly visual: "voice" | "architecture" | "rag" | "review";
     readonly order: number;
     readonly title: Localized;
     readonly categoryLabel: Localized;
@@ -31,6 +31,11 @@ export interface Project {
         | { readonly visibility: "public"; readonly url: string }
         | { readonly visibility: "private" | "unavailable" };
     readonly demo?: string;
+    readonly views?: readonly {
+        readonly src: string;
+        readonly alt: Localized;
+        readonly caption: Localized;
+    }[];
     readonly stages: readonly SystemStage[];
     readonly evidence: readonly {
         readonly title: Localized;

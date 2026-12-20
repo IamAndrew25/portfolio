@@ -27,8 +27,8 @@ interface ResumeContent {
 // are reconciled with the current project evidence rather than copied verbatim.
 export const resume: ResumeContent = {
     summary: {
-        en: "Software Engineering student in the ninth semester, focused on applied AI and software engineering opportunities. Project experience with RAG APIs, anomaly detection and voice integration, grounded in Python, data structures, algorithms, databases and testing.",
-        es: "Estudiante de Ingeniería de Software de noveno ciclo, enfocado en oportunidades de software e IA aplicada. Experiencia en proyectos de APIs RAG, detección de anomalías e integración de voz, con bases en Python, estructuras de datos, algoritmos, bases de datos y testing.",
+        en: "Software Engineering student in the ninth semester, focused on applied AI and software engineering opportunities. Project experience with RAG APIs, AI review tools and voice integration, grounded in Python, data structures, algorithms, databases and testing.",
+        es: "Estudiante de Ingeniería de Software de noveno ciclo, enfocado en oportunidades de software e IA aplicada. Experiencia en proyectos de APIs RAG, herramientas de revisión con IA e integración de voz, con bases en Python, estructuras de datos, algoritmos, bases de datos y testing.",
     },
     education: {
         institution: "Universidad Tecnológica del Perú",
@@ -52,13 +52,14 @@ export const resume: ResumeContent = {
             },
         },
         {
-            id: "fintechpay-anomalies",
-            title: { en: "FintechPay — transaction anomaly detection", es: "FintechPay — detección de anomalías en transacciones" },
-            context: { en: "Academic team project · 2026", es: "Proyecto académico grupal · 2026" },
-            stack: ["Python", "scikit-learn", "MLflow"],
+            id: "code-review-agent",
+            catalogSlug: "code-review-agent",
+            title: { en: "Code Review Agent", es: "Code Review Agent" },
+            context: { en: "Prototype · 2026", es: "Prototipo · 2026" },
+            stack: ["Python", "OpenAI SDK", "Tool calling", "Qwen"],
             contribution: {
-                en: "Implemented an anomaly-detection module for financial reconciliation. Tracked experiments in MLflow and documented model configuration and traceability for the team, within a Scrum and CMMI level 2 project context.",
-                es: "Implementé un módulo de detección de anomalías para conciliación financiera. Registré experimentos en MLflow y documenté la configuración y trazabilidad del modelo para el equipo, en un proyecto con Scrum y CMMI nivel 2.",
+                en: "Built a read-only review loop in which a model lists and reads files inside a permitted folder, then proposes security findings for a person to check. Documented useful findings, false positives and coverage limits.",
+                es: "Construí un ciclo de revisión de solo lectura en el que un modelo lista y lee archivos dentro de una carpeta permitida, y luego propone hallazgos de seguridad para que una persona los revise. Documenté hallazgos útiles, falsos positivos y límites de cobertura.",
             },
         },
     ],
@@ -69,7 +70,7 @@ export const resume: ResumeContent = {
         },
         {
             label: { en: "AI & backend", es: "IA y backend" },
-            items: { en: "RAG, ChromaDB, scikit-learn, MLflow, LLM APIs, FastAPI, REST APIs, Docker.", es: "RAG, ChromaDB, scikit-learn, MLflow, APIs de LLMs, FastAPI, APIs REST, Docker." },
+            items: { en: "RAG, ChromaDB, LLM APIs, FastAPI, REST APIs, Docker.", es: "RAG, ChromaDB, APIs de LLMs, FastAPI, APIs REST, Docker." },
         },
         {
             label: { en: "Engineering", es: "Ingeniería" },

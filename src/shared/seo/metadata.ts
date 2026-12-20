@@ -11,7 +11,7 @@ export const siteUrl = new URL(
 
 export const isIndexable = process.env.VERCEL_ENV !== "preview" && !["localhost", "127.0.0.1"].includes(siteUrl.hostname);
 
-export function pageMetadata(locale: Locale, path = "/", title = `${profile.name} — AI Engineer`, description = getMessages(locale).tagline, image = "portfolio") : Metadata {
+export function pageMetadata(locale: Locale, path = "/", title = `${profile.name} — Software Engineer`, description = getMessages(locale).tagline, image = "portfolio") : Metadata {
     return {
         metadataBase: siteUrl,
         title,

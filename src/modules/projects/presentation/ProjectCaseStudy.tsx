@@ -6,6 +6,7 @@ import { getMessages } from "@/shared/i18n/messages";
 import { SiteShell } from "@/shared/ui/SiteShell";
 import { Arrow } from "@/shared/ui/Arrow";
 import { ProjectVisual } from "./ProjectVisual";
+import { ProjectViews } from "./ProjectViews";
 import { SystemExplorer } from "./SystemExplorer";
 
 interface ProjectProps {
@@ -102,6 +103,8 @@ interface CaseStudyProps extends ProjectProps {
 export function ProjectCaseStudy({ project, nextProject, locale, children }: CaseStudyProps) {
     const t = getMessages(locale);
     const contents = [
+        ["project", t.projectView],
+        ["evidence", t.evidence],
         ["problem", t.problem],
         ["decisions", t.decisions],
         ["validation", t.validation],
@@ -115,8 +118,18 @@ export function ProjectCaseStudy({ project, nextProject, locale, children }: Cas
                     <Arrow />{t.back}
                 </Link>
                 <ProjectHeader project={project} locale={locale} />
-                <div className="case-cover"><ProjectVisual visual={project.visual} locale={locale} priority /></div>
-                <ProjectOutcomes project={project} locale={locale} />
+                <section className="project-view" id="project">
+                    <p className="eyebrow">{t.projectView}</p>
+                    <h2>{t.projectViewTitle}</h2>
+                    {project.views?.length
+                        ? <ProjectViews views={project.views} locale={locale} />
+                        : <div className="case-cover"><ProjectVisual visual={project.visual} locale={locale} priority /></div>}
+                    <p className="caption">{project.views?.length ? t.projectViewReal : t.projectViewIllustration}</p>
+                </section>
+                <div id="evidence">
+                    <ProjectOutcomes project={project} locale={locale} />
+                    <ProjectEvidence project={project} locale={locale} />
+                </div>
                 <SystemExplorer project={project} locale={locale} />
                 <div className="case-reading">
                     <aside>
@@ -127,7 +140,6 @@ export function ProjectCaseStudy({ project, nextProject, locale, children }: Cas
                     </aside>
                     <article className="prose">{children}</article>
                 </div>
-                <ProjectEvidence project={project} locale={locale} />
                 {nextProject && (
                     <Link className="next-project" href={projectPath(locale, nextProject.slug)}>
                         <div><span className="eyebrow">{t.nextProject}</span><h2>{nextProject.title[locale]}</h2></div>

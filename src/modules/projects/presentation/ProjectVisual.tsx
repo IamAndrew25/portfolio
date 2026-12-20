@@ -24,25 +24,6 @@ export function ProjectVisual({ visual, locale, priority = false }: { visual: Pr
         );
     }
 
-    if (visual === "vision") {
-        return (
-            <figure className="project-visual vision-visual">
-                <div className="vision-frame" aria-hidden="true">
-                    <div className="vision-grid" />
-                    <svg viewBox="0 0 240 240" fill="none" className="face-wireframe">
-                        <path d="M78 43 120 28 162 43 181 78 185 121 166 171 142 201 120 211 98 201 74 171 55 121 59 78Z" />
-                        <path d="m78 43 9 51-28-16m28 16 33-66 33 66 28-16M55 121l32-27 33 14 33-14 32 27M87 94l-13 77 46 40 46-40-13-77M74 171l46-16 46 16M120 108v47m-33-61 14 29 19-15 19 15 14-29M101 123l-5 33m43-33 5 33M96 156l24-1 24 1M98 201l6-26h32l6 26m-38-26 16 7 16-7" />
-                        {[[87,94],[153,94],[101,123],[139,123],[120,108],[120,155],[74,171],[166,171],[120,28],[120,211]].map(([cx,cy]) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="3" />)}
-                    </svg>
-                    <span className="scan-corner top-left" /><span className="scan-corner bottom-right" />
-                    <span className="vision-badge">REAL / SYNTHETIC</span>
-                </div>
-                <div className="split-legend" aria-hidden="true"><div><b>70%</b><span>Train</span></div><div><b>15%</b><span>Validation</span></div><div><b>15%</b><span>Test</span></div></div>
-                <figcaption>{t.visionLabel} · RVF10K</figcaption>
-            </figure>
-        );
-    }
-
     return (
         <figure className="project-visual voice-visual">
             <div className="voice-window" aria-hidden="true">

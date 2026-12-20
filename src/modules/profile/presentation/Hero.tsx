@@ -13,7 +13,7 @@ export function Hero({ locale, featured }: { locale: Locale; featured?: Project 
             <div className="hero-copy">
                 <p className="availability"><span />{t.available}</p>
                 <h1>
-                    <span className="hero-ai">AI</span>{" "}
+                    <span className="hero-discipline">Software</span>{" "}
                     <span className="hero-engineer">Engineer<span className="hero-period">.</span></span>
                 </h1>
                 <p className="hero-description">{t.tagline}</p>

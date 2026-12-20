@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const slugs = ["financial-rag", "code-review-agent", "opencode-voice-input", "synthetic-face-detector", "trilinea"];
+const slugs = ["financial-rag", "code-review-agent", "opencode-voice-input", "trilinea"];
 
 test("home presents the agreed positioning and real project routes in both languages", async ({ page }, testInfo) => {
     const errors: string[] = [];
@@ -8,11 +8,11 @@ test("home presents the agreed positioning and real project routes in both langu
     for (const [path, locale] of [["/", "en"], ["/es/", "es"]]) {
         await page.goto(path);
         await expect(page.locator("html")).toHaveAttribute("lang", locale);
-        await expect(page.getByRole("heading", { level: 1 })).toHaveText("AI Engineer.");
-        await expect(page.locator(".project-card")).toHaveCount(3);
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText("Software Engineer.");
+        await expect(page.locator(".project-card")).toHaveCount(4);
         await expect(page.locator(".project-card h3")).toHaveText(locale === "en"
-            ? ["Financial RAG API", "Code Review Agent", "OpenCode Voice Input"]
-            : ["API RAG financiera", "Code Review Agent", "OpenCode Voice Input"]);
+            ? ["Financial RAG API", "Code Review Agent", "OpenCode Voice Input", "Trilinea Arquitectura"]
+            : ["API RAG financiera", "Code Review Agent", "OpenCode Voice Input", "Trilinea Arquitectura"]);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
         await expect(page.locator(".project-card a[href*='/projects/']").first()).toBeVisible();
         for (const image of await page.locator("main img").all()) {
@@ -45,7 +45,7 @@ test("case studies survive direct visits and language switches preserve the proj
         await expect(page.locator(".case-header h1")).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
         if (slug === slugs[0]) await page.screenshot({ path: testInfo.outputPath("case-study.png"), fullPage: true });
-        if (slug === "synthetic-face-detector") {
+        if (slug === "trilinea") {
             await expect(page.getByText("Repositorio privado", { exact: true })).toBeVisible();
             await expect(page.locator(".case-links a")).toHaveCount(0);
         }
@@ -60,7 +60,7 @@ test("new cases link to their real source repositories and the full catalog reta
     for (const locale of ["en", "es"]) {
         const prefix = locale === "es" ? "/es" : "";
         await page.goto(`${prefix}/projects/`);
-        await expect(page.locator(".project-card")).toHaveCount(5);
+        await expect(page.locator(".project-card")).toHaveCount(4);
         for (const [slug, repo] of Object.entries(repositories)) {
             await page.goto(`${prefix}/projects/${slug}/`);
             await expect(page.locator(".case-links a")).toHaveCount(1);

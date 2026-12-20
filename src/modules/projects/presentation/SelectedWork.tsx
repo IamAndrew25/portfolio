@@ -15,8 +15,8 @@ export function SelectedWork({ locale, projects }: { locale: Locale; projects: r
                 <p>{t.workDescription}</p>
             </div>
             <div className="project-grid">
-                {projects.slice(0, 3).map((project, index) => (
-                    <ProjectCard key={project.slug} project={project} locale={locale} featured={index === 0} />
+                {projects.map((project, index) => (
+                    <ProjectCard key={project.slug} project={project} locale={locale} featured={index === 0 || index === projects.length - 1} />
                 ))}
             </div>
             <Link className="text-link project-index-link" href={localizedPath(locale, "/projects/")}>

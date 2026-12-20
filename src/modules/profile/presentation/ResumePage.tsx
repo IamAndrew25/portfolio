@@ -21,7 +21,7 @@ export function ResumePage({ locale, projects }: { locale: Locale; projects: rea
                 <article className="resume-sheet">
                     <header>
                         <h1>{profile.fullName}</h1>
-                        <p className="resume-role">AI Engineer · Software Engineering</p>
+                        <p className="resume-role">Software Engineer</p>
                         <div className="resume-contact">
                             <span>{profile.location[locale]}</span>
                             <a href={`mailto:${profile.email}`}>{profile.email}</a>

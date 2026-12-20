@@ -17,7 +17,7 @@ export function SiteShell({ locale, path = "/", children }: { locale: Locale; pa
                 <div className="container header-inner">
                     <Link className="wordmark" href={home} aria-label={`${profile.name} — ${locale === "en" ? "home" : "inicio"}`}>
                         <span className="monogram">ao<span>.</span></span>
-                        <span className="wordmark-name">Andres Obispo Calla<span>Software & AI</span></span>
+                        <span className="wordmark-name">Andres Obispo Calla<span>Software engineer</span></span>
                     </Link>
                     <nav className="main-nav" aria-label={locale === "en" ? "Main navigation" : "Navegación principal"}>
                         <Link href={`${home}#projects`}>{t.work}</Link>

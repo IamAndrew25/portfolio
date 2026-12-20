@@ -15,11 +15,10 @@ if (sourceIndex !== -1) {
 
 await mkdir("public/social", { recursive: true });
 const cards = [
-    ["portfolio", "AI Engineer.", "Software foundations. AI focus."],
+    ["portfolio", "Software Engineer.", "Software foundations. AI focus."],
     ["financial-rag", "Financial RAG API", "Answers with context. Sources you can inspect."],
     ["code-review-agent", "Code Review Agent", "A small agent. An inspectable review loop."],
     ["opencode-voice-input", "OpenCode Voice Input", "From spoken thought to a working prompt."],
-    ["synthetic-face-detector", "Synthetic Face Detector", "A model is only as good as its evaluation."],
     ["trilinea", "Trilinea Arquitectura", "Interactive spaces. Thoughtful engineering."],
 ];
 

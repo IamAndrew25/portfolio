@@ -1,14 +1,31 @@
 import type { Project } from "@/modules/projects/domain/project";
 
 export const trilineaProject = {
-    slug: "trilinea", publication: "published", status: "in-progress", category: "software", visual: "architecture", order: 5,
+    slug: "trilinea", publication: "published", status: "in-progress", category: "software", visual: "architecture", order: 4,
     title: { en: "Trilinea Arquitectura", es: "Trilinea Arquitectura" },
     categoryLabel: { en: "Software engineering · Interactive web", es: "Ingeniería de software · Web interactiva" },
     headline: { en: "Make a space\nyour own.", es: "Explorar un espacio.\nHacerlo propio." },
     description: { en: "An architecture studio website with an interactive material configurator, a 360° tour and protected contact forms. Currently in local development.", es: "Web para un estudio de arquitectura con configurador interactivo de materiales, recorrido 360° y formularios protegidos. En desarrollo local." },
     role: { en: "Web development & interaction design", es: "Desarrollo web y diseño de interacción" },
     stack: ["Astro", "TypeScript", "SVG", "Cloudflare"],
-    repository: { visibility: "unavailable" },
+    repository: { visibility: "private" },
+    views: [
+        {
+            src: "/projects/trilinea-tv.webp",
+            alt: { en: "Trilinea configurator showing the TV room and its material controls", es: "Configurador de Trilinea con la sala de TV y sus controles de materiales" },
+            caption: { en: "TV room in the local configurator.", es: "Sala de TV en el configurador local." },
+        },
+        {
+            src: "/projects/trilinea-dining.webp",
+            alt: { en: "Trilinea configurator showing the dining room", es: "Configurador de Trilinea con el comedor" },
+            caption: { en: "Dining room, with its own material selection.", es: "Comedor, con su propia selección de materiales." },
+        },
+        {
+            src: "/projects/trilinea-lounge.webp",
+            alt: { en: "Trilinea configurator showing the lounge", es: "Configurador de Trilinea con la sala de estar" },
+            caption: { en: "Lounge view captured from the local project.", es: "Sala de estar capturada desde el proyecto local." },
+        },
+    ],
     xyz: {
         outcome: { en: "Made it possible to explore material combinations across three configurable rooms.", es: "Hice posible explorar combinaciones de materiales en tres ambientes configurables." },
         evidence: { en: "Three room configurations with independent state, original-view comparison and documented desktop/mobile browser checks.", es: "Tres ambientes con estado independiente, comparación con el original y verificaciones de navegador documentadas en escritorio y móvil." },

@@ -1,6 +1,6 @@
 # A content-first portfolio with explicit boundaries
 
-The portfolio uses a small, feature-oriented version of Clean Architecture. Pages are prerendered and content lives in Git. Small client components handle the résumé's print button and optional pointer-driven depth effects; the content passed into those surfaces is still rendered on the server. Next.js also supplies its normal client navigation runtime.
+The portfolio uses a small, feature-oriented version of Clean Architecture. Pages are prerendered and content lives in Git. A small client component handles the résumé's print button; page content is rendered on the server. Next.js also supplies its normal client navigation runtime.
 
 ## Dependency direction
 
@@ -39,15 +39,7 @@ Two route groups have their own root documents, so `html lang` is correct in the
 
 ## Visual system
 
-Tokens in `src/shared/design-system/tokens.css` define warm graphite, stone beige and muted lavender. `globals.css` contains the shared visual grammar and component styles; `depth.css` adds the layered 3D treatment. Layout is responsive; focus states, reduced motion and print styles are explicit.
-
-`DepthSurface` progressively enhances a static CSS 3D composition. A stationary wrapper measures pointer coordinates while its child transforms, preventing geometry feedback. Pointer events schedule at most one pending animation frame and write CSS variables without React state updates. There is no idle animation loop or WebGL dependency.
-
-Tilt is enabled only for a fine, hovering mouse pointer when reduced motion is off. Leaving a surface, keyboard focus, scrolling, window blur, visibility changes and preference changes reset it. Cleanup aborts listeners and cancels pending frames. Touch and no-JavaScript visitors keep the static depth treatment and normal links.
-
-Layer parents retain `transform-style: preserve-3d` and visible overflow. Clipping, opacity and filters are confined to leaf planes because those properties can flatten a 3D context. Decorative chip faces and lighting do not enter the accessibility tree or intercept input.
-
-The hero's intermediate planes explicitly establish transforms at `translateZ(0)` to prevent intersections during rotation. Its decorative floor and halo are clipped within their own separate stage, keeping narrow viewports free of horizontal scrolling without clipping the interactive content.
+Tokens in `src/shared/design-system/tokens.css` define a light canvas, white surfaces and dark type. `globals.css` contains the shared visual grammar and component styles. Layout is responsive; focus states, reduced motion and print styles are explicit. Project graphics stay flat and two-dimensional.
 
 Native `details` elements power the system explorer. All stages remain keyboard-accessible and usable without JavaScript. Graphics are labeled as illustrations; API keys and model requests are not needed to explore a case study.
 

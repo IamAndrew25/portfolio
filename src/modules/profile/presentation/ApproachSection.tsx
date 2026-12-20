@@ -7,7 +7,7 @@ import { Arrow } from "@/shared/ui/Arrow";
 const examples = [
     { symbol: "↗", slug: "financial-rag", section: "problem" },
     { symbol: "⌘", slug: "code-review-agent", section: "system" },
-    { symbol: "◎", slug: "synthetic-face-detector", section: "validation" },
+    { symbol: "◎", slug: "opencode-voice-input", section: "validation" },
 ];
 
 export function ApproachSection({ locale, projects }: { locale: Locale; projects: readonly Project[] }) {

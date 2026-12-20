@@ -10,7 +10,7 @@ Each project has one stable slug, a typed metadata file and two narrative files.
 4. Add a social card to `scripts/prepare-images.mjs` and run `npm run prepare:images`.
 5. Run `npm run check` and `npm run test:e2e`, then inspect the case in both languages.
 
-Routes, metadata and the sitemap derive from the catalog. MDX is selected from the published slug and locale. The homepage shows the first three published records by `order`; `/projects/` shows the full catalog.
+Routes, metadata and the sitemap derive from the catalog. MDX is selected from the published slug and locale. The homepage and `/projects/` both show the full published catalog, ordered by `order`.
 
 ## Tell a verifiable story
 
@@ -59,8 +59,8 @@ Use `repository: { visibility: "public", url: "https://github.com/..." }` only f
 
 ## Add a different visual
 
-Current visuals include the financial RAG document stack, code-review terminal, voice workflow, vision protocol and the Trilinea configurator render. The RAG and review scenes use layered CSS in `system-visuals.css` and are explanatory illustrations, not application screenshots. To add a new visual type, extend the `visual` union in the domain and implement it in `ProjectVisual.tsx`. The case-study layout and catalog queries remain unchanged.
+Current visuals include the financial RAG document stack, code-review terminal, voice workflow and the Trilinea configurator render. The RAG and review scenes use layered CSS in `system-visuals.css` and are explanatory illustrations, not application screenshots. To add a new visual type, extend the `visual` union in the domain and implement it in `ProjectVisual.tsx`. The case-study layout and catalog queries remain unchanged.
 
-For project-specific images, use optimized files in `public/projects/` with meaningful alternative text and a clear source. Update `profile.ts` for shared identity/contact details and `src/modules/profile/resume.ts` for education, résumé-only projects, skills, training and languages. Interface labels remain in the locale messages. Retail employment is intentionally omitted at the owner's request.
+For project-specific images, use optimized files in `public/projects/` with meaningful alternative text and a clear source. A project can list those images in `views` so the case page shows the work itself before the written evidence. Update `profile.ts` for shared identity/contact details and `src/modules/profile/resume.ts` for education, résumé-only projects, skills, training and languages. Interface labels remain in the locale messages. Retail employment is intentionally omitted at the owner's request.
 
-The résumé prioritizes the financial RAG project, FintechPay and the catalog's voice integration, with links to the other published cases, including Code Review Agent. The RAG entry links to its full case through `catalogSlug`; FintechPay remains a résumé-only entry. Review both printed languages after editing, since longer content can change pagination.
+The résumé prioritizes the financial RAG project, the Code Review Agent and the catalog's voice integration, with a link to the remaining published case. The RAG and review entries link to their full cases through `catalogSlug`. Review both printed languages after editing, since longer content can change pagination.

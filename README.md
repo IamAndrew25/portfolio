@@ -2,7 +2,7 @@
 
 A bilingual engineering portfolio: a short introduction, evidence-led project case studies, an explorable system diagram and a printable résumé. Built with Next.js, TypeScript and local MDX.
 
-Its editorial design includes layered CSS 3D surfaces with optional, pointer-driven perspective. Touch devices, reduced-motion preferences and JavaScript-disabled visits retain a static, usable layout.
+Its design is light, flat and spacious, with simple project cards and no 3D effects.
 
 ## Run locally
 
@@ -53,11 +53,10 @@ Follow [Manual Vercel deployment](docs/deployment.md). Review the local site fir
 
 ## Content and assets
 
-- GitHub links are shown only for public source repositories. Project progress and publication visibility are separate fields.
-- Model results include their scope. The face detector's 76.27% result belongs to an earlier experiment, not the current rebuild.
-- RAG, code-review, voice and vision graphics are explanatory illustrations, not fabricated screenshots or live inference results. The code-review terminal represents the repository's deliberately vulnerable fixture.
+- GitHub links are shown only for public source repositories. Project progress and publication visibility are separate fields. Trilinea is shown as software work with a private repository.
+- RAG, code-review and voice graphics are explanatory illustrations, not fabricated screenshots or live inference results. The code-review terminal represents the repository's deliberately vulnerable fixture.
 - Financial RAG API and Code Review Agent lead the selected work. RAG's 19 tests refer to revision `6381c60` with external model calls mocked; the agent remains a prototype with documented false positives and coverage limits.
-- The Trilinea image is an actual studio render used in its configurator. The portfolio describes software work, not authorship of the architectural render.
+- The Trilinea case shows local captures of the configurator. Those views document the software work; the architectural renders belong to the studio.
 - The résumé combines the shared profile, catalog and structured CV content in `src/modules/profile/resume.ts`. Education and credentials were reconciled with the owner's 2026 CV; technical claims also use the current project evidence. The owner chose to omit retail employment and focus on software/AI. Use **Print / Save as PDF** to download the one-page English or Spanish version.
 
 Optimized assets are included in the project, so normal installation and builds do not depend on other local projects. Social cards can be regenerated with `npm run prepare:images`. To replace the Trilinea preview from a source render:

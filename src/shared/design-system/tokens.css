@@ -1,10 +1,12 @@
 :root {
-    color-scheme: dark;
-    --canvas: #1c1918;
-    --surface: #24201e;
-    --ink: #e6ddd1;
-    --muted: #b7ada0;
-    --sand: #bfae98;
-    --lavender: #b7a3d8;
-    --line: #bfae9829;
+    color-scheme: light;
+    --canvas: #f3efe8;
+    --surface: #fbfaf7;
+    --ink: #1c1916;
+    --muted: #6b645c;
+    --sand: #8a7d6d;
+    --lavender: #2f4a3c;
+    --accent: #2f4a3c;
+    --line: #ddd5c8;
+    --soft: #ebe4d8;
 }

@@ -18,6 +18,7 @@ export function ContactSection({ locale }: { locale: Locale }) {
                     <a className="button button-dark" href={`mailto:${profile.email}`}>{t.email}<Arrow diagonal /></a>
                     <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a>
                     <div>
+                        <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <Arrow diagonal /></a>
                         <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow diagonal /></a>
                         <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp <Arrow diagonal /></a>
                     </div>

@@ -35,6 +35,7 @@ test("published projects have complete bilingual stories, evidence and unique st
             await access(`src/content/projects/${project.slug}/${locale}.mdx`);
         }
         await access(`public/social/${project.slug}.png`);
+        for (const view of project.views ?? []) await access(`public${view.src}`);
     }
 });
 
