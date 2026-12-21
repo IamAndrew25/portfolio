@@ -121,4 +121,9 @@ test("language metadata, preview indexing and social assets are consistent", asy
     expect((await request.get(new URL(image!).pathname)).status()).toBe(200);
     const sitemap = await request.get("/sitemap.xml");
     expect(await sitemap.text()).toContain("/es/projects/trilinea/");
+    const home = await request.get("/");
+    expect(home.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
+    expect(home.headers()["x-content-type-options"]).toBe("nosniff");
+    expect(home.headers()["x-frame-options"]).toBe("DENY");
+    expect(home.headers()["referrer-policy"]).toBe("strict-origin-when-cross-origin");
 });

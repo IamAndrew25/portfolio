@@ -61,6 +61,7 @@ Open the production URL and verify:
 - Project images and public GitHub links work.
 - The canonical link and `/sitemap.xml` use the production domain.
 - Production has `index, follow`; preview builds remain `noindex`.
+- Response headers include the content security policy and the other browser protections from `next.config.ts`.
 
 The existing GitHub Pages site remains a separate deployment until you choose to retire it. The old automatic Pages workflow has been removed from this local source; the replacement GitHub workflow only runs checks.
 

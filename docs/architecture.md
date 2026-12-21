@@ -51,6 +51,8 @@ Persistent Turbopack build caching is disabled in `next.config.ts`: a local rebu
 
 `NEXT_PUBLIC_SITE_URL` sets the canonical production origin. Vercel's production-domain variable is the fallback, then localhost for local development. Preview deployments and localhost are marked `noindex`; the owner should verify the canonical origin during manual publication.
 
+`next.config.ts` sends browser security headers on every route: a same-origin content policy, `nosniff`, a deny framing rule, a strict referrer policy, and a permissions policy that disables camera, microphone, geolocation and payment. Development allows the local reload websocket and eval used by the dev server.
+
 A future model demo can be a separate module calling a separately deployed service. Model credentials and long-running inference belong on that service, not in client components or the content catalog.
 
 ## Reviewable work units
