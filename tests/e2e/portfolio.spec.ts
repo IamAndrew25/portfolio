@@ -47,7 +47,10 @@ test("case studies survive direct visits and language switches preserve the proj
         if (slug === slugs[0]) await page.screenshot({ path: testInfo.outputPath("case-study.png"), fullPage: true });
         if (slug === "trilinea") {
             await expect(page.getByText("Repositorio privado", { exact: true })).toBeVisible();
-            await expect(page.locator(".case-links a")).toHaveCount(0);
+            await expect(page.locator(".case-links a")).toHaveCount(1);
+            await expect(page.locator(".case-links a")).toHaveAttribute("href", "https://trilinea-web.arquitectos.workers.dev");
+            await expect(page.locator(".case-links a")).toContainText("Visitar sitio web");
+            await expect(page.locator(".case-kicker .status")).toHaveText("En línea");
         }
     }
 });

@@ -6,6 +6,7 @@ import { getMessages } from "@/shared/i18n/messages";
 import { SiteShell } from "@/shared/ui/SiteShell";
 import { Arrow } from "@/shared/ui/Arrow";
 import { ProjectVisual } from "./ProjectVisual";
+import { statusLabel } from "./status-label";
 import { ProjectViews } from "./ProjectViews";
 import { SystemExplorer } from "./SystemExplorer";
 
@@ -21,7 +22,7 @@ function ProjectHeader({ project, locale }: ProjectProps) {
         <header className="case-header">
             <div className="case-kicker">
                 <span className="eyebrow">{project.categoryLabel[locale]}</span>
-                <span className="status"><i />{project.status === "in-progress" ? t.inProgress : t.maintained}</span>
+                <span className="status"><i />{statusLabel(project.status, t)}</span>
             </div>
             <p className="case-project-name">{project.title[locale]}</p>
             <h1>{project.headline[locale]}</h1>
@@ -41,7 +42,7 @@ function ProjectHeader({ project, locale }: ProjectProps) {
                     )}
                     {project.demo && (
                         <a className="text-link" href={project.demo} target="_blank" rel="noopener noreferrer">
-                            {t.liveDemo}<Arrow diagonal />
+                            {t.visitSite}<Arrow diagonal />
                         </a>
                     )}
                 </div>

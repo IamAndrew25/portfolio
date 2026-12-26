@@ -12,7 +12,7 @@ export interface SystemStage {
 export interface Project {
     readonly slug: string;
     readonly publication: "draft" | "published";
-    readonly status: "maintained" | "in-progress";
+    readonly status: "live" | "maintained" | "in-progress";
     readonly category: "ai" | "software";
     readonly visual: "voice" | "architecture" | "rag" | "review";
     readonly order: number;

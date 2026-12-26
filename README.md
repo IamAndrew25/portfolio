@@ -53,7 +53,7 @@ Follow [Manual Vercel deployment](docs/deployment.md). Review the local site fir
 
 ## Content and assets
 
-- GitHub links are shown only for public source repositories. Project progress and publication visibility are separate fields. Trilinea is shown as software work with a private repository.
+- GitHub links are shown only for public source repositories. Project progress and publication visibility are separate fields. Trilinea is shown as live software work, with a link to the public website and a private repository.
 - RAG, code-review and voice graphics are explanatory illustrations, not fabricated screenshots or live inference results. The code-review terminal represents the repository's deliberately vulnerable fixture.
 - Financial RAG API and Code Review Agent lead the selected work. RAG's 19 tests refer to revision `6381c60` with external model calls mocked; the agent remains a prototype with documented false positives and coverage limits.
 - The Trilinea case shows local captures of the configurator. Those views document the software work; the architectural renders belong to the studio.

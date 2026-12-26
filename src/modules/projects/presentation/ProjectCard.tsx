@@ -4,6 +4,7 @@ import { projectPath, type Locale } from "@/shared/i18n/locales";
 import { getMessages } from "@/shared/i18n/messages";
 import { Arrow } from "@/shared/ui/Arrow";
 import { ProjectVisual } from "./ProjectVisual";
+import { statusLabel } from "./status-label";
 
 interface ProjectCardProps {
     project: Project;
@@ -22,7 +23,7 @@ export function ProjectCard({ project, locale, featured = false }: ProjectCardPr
             <div className="project-card-copy">
                 <div className="project-overline">
                     <span className="eyebrow">{project.categoryLabel[locale]}</span>
-                    <span className="status"><i />{project.status === "in-progress" ? t.inProgress : t.maintained}</span>
+                    <span className="status"><i />{statusLabel(project.status, t)}</span>
                 </div>
                 <h3><Link href={projectPath(locale, project.slug)}>{project.title[locale]}</Link></h3>
                 <p className="project-card-outcome">{project.xyz.outcome[locale]}</p>

@@ -22,10 +22,12 @@ Additional room assets load on demand. Pending requests are isolated; if a room 
 
 <h2 id="validation">Verify what the visitor sees</h2>
 
-The project documents 32 passing browser checks for the three-room configurator, covering navigation, independent state, reset, original-view comparison, keyboard interaction and load failures on desktop and mobile.
+The project has 36 passing browser checks across desktop and mobile. They cover navigation, independent room state, reset, original-view comparison, keyboard interaction, load failures and the downloadable PDF receipt.
 
 Visual checks inspect material-mask edges and preservation of foreground objects. The site also integrates a 360° tour and contact forms. No conversion lift or business-impact measurement has been collected.
 
-<h2 id="next">From local validation to publication</h2>
+<h2 id="next">Live, and still maintained</h2>
 
-The project is still in progress. The source repository is private, and there is no public demo yet. Production publication and global form rate limiting remain pending. This case study presents the software work; the preview is an image from the configurator, not a claim that the studio's website is live.
+The website is live at [trilinea-web.arquitectos.workers.dev](https://trilinea-web.arquitectos.workers.dev), hosted on Cloudflare. Its forms check for automated submissions and validate every field on the server. The source repository remains private.
+
+The next step is routine maintenance: keeping build dependencies current and rerunning the browser checks before each release.
