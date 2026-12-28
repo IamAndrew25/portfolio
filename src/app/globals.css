@@ -130,6 +130,8 @@ a:hover .circle-arrow { background: var(--ink); color: #f7f3ec; border-color: va
 .project-card-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
 .status { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
 .status > i { width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
+.open-source-badge { display: inline-block; margin-bottom: 14px; padding: 4px 10px; border: 1px solid var(--accent); border-radius: 999px; font-family: var(--font-geist-mono), monospace; font-size: 11px; letter-spacing: .04em; color: var(--accent); }
+.open-source-badge:hover { background: var(--soft); }
 .source-caption { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: 13px; }
 .source-caption:hover { color: var(--accent); }
 .source-caption .arrow { width: 12px; height: 12px; }

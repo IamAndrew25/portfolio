@@ -6,6 +6,7 @@ import { getMessages } from "@/shared/i18n/messages";
 import { SiteShell } from "@/shared/ui/SiteShell";
 import { Arrow } from "@/shared/ui/Arrow";
 import { ProjectVisual } from "./ProjectVisual";
+import { OpenSourceBadge } from "./OpenSourceBadge";
 import { statusLabel } from "./status-label";
 import { ProjectViews } from "./ProjectViews";
 import { SystemExplorer } from "./SystemExplorer";
@@ -24,6 +25,7 @@ function ProjectHeader({ project, locale }: ProjectProps) {
                 <span className="eyebrow">{project.categoryLabel[locale]}</span>
                 <span className="status"><i />{statusLabel(project.status, t)}</span>
             </div>
+            <OpenSourceBadge openSource={project.openSource} />
             <p className="case-project-name">{project.title[locale]}</p>
             <h1>{project.headline[locale]}</h1>
             <p className="case-description">{project.description[locale]}</p>

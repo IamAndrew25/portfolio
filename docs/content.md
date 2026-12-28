@@ -55,7 +55,7 @@ Translate the headings and body in `es.mdx`; keep the anchor IDs unchanged. MDX 
 
 `publication: "draft"` hides the record and prevents resolving its route. Changing to `"published"` makes it available on the next build. `status: "in-progress"` remains visible as an honest progress label. Use `status: "live"` only when the project is publicly available, together with its `demo` URL.
 
-Use `repository: { visibility: "public", url: "https://github.com/..." }` only for accessible code. Private and unavailable records omit the URL. Add `demo` only when there is a working public destination.
+Use `repository: { visibility: "public", url: "https://github.com/..." }` only for accessible code. Private and unavailable records omit the URL. Add `openSource` (license, version and release URL) only when the public repository contains a license file; update the version after each release. Add `demo` only when there is a working public destination.
 
 ## Add a different visual
 

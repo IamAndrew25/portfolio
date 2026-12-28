@@ -4,6 +4,7 @@ import { projectPath, type Locale } from "@/shared/i18n/locales";
 import { getMessages } from "@/shared/i18n/messages";
 import { Arrow } from "@/shared/ui/Arrow";
 import { ProjectVisual } from "./ProjectVisual";
+import { OpenSourceBadge } from "./OpenSourceBadge";
 import { statusLabel } from "./status-label";
 
 interface ProjectCardProps {
@@ -25,6 +26,7 @@ export function ProjectCard({ project, locale, featured = false }: ProjectCardPr
                     <span className="eyebrow">{project.categoryLabel[locale]}</span>
                     <span className="status"><i />{statusLabel(project.status, t)}</span>
                 </div>
+                <OpenSourceBadge openSource={project.openSource} />
                 <h3><Link href={projectPath(locale, project.slug)}>{project.title[locale]}</Link></h3>
                 <p className="project-card-outcome">{project.xyz.outcome[locale]}</p>
                 <div className="tags">{project.stack.slice(0, 3).map((tech) => <span key={tech}>{tech}</span>)}</div>

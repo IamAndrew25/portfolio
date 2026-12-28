@@ -14,18 +14,30 @@ El reto de ingeniería estaba en la integración: decidir cuándo terminar la gr
 
 `voz.ts` coordina grabación y transcripción. Los mensajes de progreso van a `stderr`; el texto transcrito va a `stdout`. El comando `/voz` consume esa salida sin tener que filtrar mensajes de registro.
 
-### Definir las condiciones de grabación
+### Medir la voz, no los picos
 
-ffmpeg captura audio mono a 16 kHz. La detección de silencio utiliza un umbral de −35 dB y una ventana de tres segundos, con un margen inicial de cuatro segundos. Son decisiones de configuración, no mediciones de latencia ni afirmaciones de calidad.
+La primera versión dejaba de grabar cuando ffmpeg avisaba de un silencio. Unas veces funcionaba y otras se quedaba bloqueada, incluso en una habitación tranquila.
+
+Grabar la habitación en paralelo mostró la causa: el filtro de silencio de ffmpeg reacciona a picos sueltos, así que un chasquido o una tecla reiniciaban la cuenta. Con mala suerte, la grabación nunca alcanzaba el silencio necesario para detenerse.
+
+La solución fue medir el volumen medio cada 100 ms y exigir dos medidas fuertes seguidas para considerarlas voz. En una grabación simulada con un chasquido cada tres segundos, la versión basada en picos nunca se detuvo; la nueva se detuvo tras cuatro segundos de silencio.
+
+La misma medida resolvió otro problema: cuando nadie hablaba, Whisper inventaba una frase que se enviaba como prompt. Ahora, sin voz, no se transcribe nada.
+
+### Mostrar lo que está pasando
+
+OpenCode no muestra los mensajes de un comando mientras se ejecuta. Un plugin pequeño lee el estado actual e indica cuándo la herramienta está escuchando, transcribiendo o ha fallado.
 
 <h2 id="validation">Qué se puede verificar</h2>
 
-El repositorio público contiene el orquestador de grabación, el adaptador de transcripción, el instalador del comando y la documentación. Su prueba de integración envía el audio versionado `voz.wav` a Groq y comprueba la transcripción en español.
+Ocho pruebas de grabación sustituyen el micrófono por audio simulado: frases cortas, pausas, inicios tardíos, chasquidos, ruido constante, ausencia de voz e interrupciones. GitHub Actions las ejecuta en macOS 15 y 26 con cada pull request.
 
-La prueba requiere red y una clave de API. Verifica un audio contra el servicio; no demuestra precisión para todos los hablantes, acentos o entornos ruidosos. Aquí no se atribuye una mejora de velocidad ni un benchmark de precisión.
+Otra prueba, de integración, envía el audio versionado `voz.wav` a Groq y comprueba la transcripción en español.
+
+La prueba de integración requiere red y una clave de API. Verifica un audio contra el servicio; no demuestra precisión para todos los hablantes, acentos o entornos ruidosos. Aquí no se atribuye una mejora de velocidad ni un benchmark de precisión.
 
 <h2 id="next">Límites y próximos pasos</h2>
 
-La grabación actual usa `avfoundation` en macOS y un índice de micrófono configurable. La transcripción depende de un servicio externo, sus límites de uso y la conexión. El audio se envía a Groq; no se procesa completamente en el dispositivo.
+La configuración compatible es un Mac con Apple Silicon y macOS 15 o posterior. El nivel de voz se ajustó con dos micrófonos, y un ruido fuerte y constante puede alargar la grabación hasta el límite de cinco minutos. La transcripción depende de un servicio externo, sus límites de uso y la conexión. El audio se envía a Groq; no se procesa completamente en el dispositivo.
 
-Las siguientes mejoras serían ampliar los audios de prueba, limitar el tiempo de las solicitudes, limpiar archivos ante fallos y hacer portable el adaptador de grabación. El diagrama interactivo del portfolio explica la implementación: no graba audio ni llama al modelo.
+Las siguientes mejoras serían la compatibilidad con Windows, elegir el idioma, limitar el tiempo de las solicitudes y probar con más micrófonos. El proyecto es open source con licencia MIT, así que cualquiera puede adaptarlo o proponer cambios. El diagrama interactivo del portfolio explica la implementación: no graba audio ni llama al modelo.

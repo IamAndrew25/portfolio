@@ -19,22 +19,23 @@ export const voiceProject = {
     role: { en: "Design & implementation", es: "Diseño e implementación" },
     stack: ["TypeScript", "Groq Whisper", "ffmpeg", "Node.js"],
     repository: { visibility: "public", url: repo },
+    openSource: { license: "MIT", version: "1.1.0", url: `${repo}/releases/tag/v1.1.0` },
     xyz: {
         outcome: { en: "Turned microphone recordings into prompts inside OpenCode.", es: "Convertí grabaciones del micrófono en prompts dentro de OpenCode." },
-        evidence: { en: "A documented /voz command and an audio-fixture integration test against Groq.", es: "Comando /voz documentado y prueba de integración con un audio de referencia contra Groq." },
+        evidence: { en: "A public release, eight recording tests on two macOS versions and an integration test against Groq.", es: "Una versión pública, ocho pruebas de grabación en dos versiones de macOS y una prueba de integración contra Groq." },
         approach: { en: "Separated audio capture, speech transcription and command integration in TypeScript.", es: "Separé captura de audio, transcripción e integración del comando en TypeScript." },
     },
     stages: [
         {
             id: "capture", title: { en: "Capture", es: "Captura" }, tool: "ffmpeg · WAV",
-            description: { en: "The microphone is recorded as mono, 16 kHz PCM audio through ffmpeg on macOS.", es: "ffmpeg graba el micrófono en macOS como audio PCM mono a 16 kHz." },
+            description: { en: "ffmpeg records the microphone selected in macOS settings as mono, 16 kHz PCM audio.", es: "ffmpeg graba el micrófono elegido en los ajustes de macOS como audio PCM mono a 16 kHz." },
             decision: { en: "Use a dedicated audio tool; keep recording orchestration separate from the transcription API.", es: "Usar una herramienta especializada en audio y separar la grabación de la API de transcripción." },
             source: `${repo}/blob/main/voz.ts`,
         },
         {
-            id: "silence", title: { en: "Detect silence", es: "Detectar silencio" }, tool: "−35 dB · 3 s",
-            description: { en: "A three-second silence window ends the recording after an initial four-second guard period.", es: "Una ventana de tres segundos de silencio detiene la grabación después de un margen inicial de cuatro segundos." },
-            decision: { en: "Make the recording boundary explicit. The microphone index and silence thresholds remain configuration constraints.", es: "Definir el fin de la grabación explícitamente. El índice del micrófono y los umbrales siguen siendo restricciones de configuración." },
+            id: "silence", title: { en: "Detect silence", es: "Detectar silencio" }, tool: "−42 dB · 4 s",
+            description: { en: "The average level is measured every 100 ms. Four seconds without voice end the recording.", es: "Se mide el volumen medio cada 100 ms. Cuatro segundos sin voz detienen la grabación." },
+            decision: { en: "Use average level instead of peaks, so a click or a key press does not count as speech.", es: "Usar el volumen medio en vez de los picos, para que un chasquido o una tecla no cuenten como voz." },
             source: `${repo}/blob/main/voz.ts`,
         },
         {
@@ -45,12 +46,13 @@ export const voiceProject = {
         },
         {
             id: "prompt", title: { en: "Deliver prompt", es: "Entregar prompt" }, tool: "stdout → OpenCode",
-            description: { en: "The /voz command passes the transcript to OpenCode. Progress messages go to stderr instead of polluting the prompt.", es: "El comando /voz entrega la transcripción a OpenCode. Los mensajes de progreso van a stderr para no contaminar el prompt." },
+            description: { en: "The /voz command passes the transcript to OpenCode. A small plugin shows on screen when it is listening or transcribing.", es: "El comando /voz entrega la transcripción a OpenCode. Un plugin pequeño muestra en pantalla cuándo está escuchando o transcribiendo." },
             decision: { en: "Use a small command interface with a clear output contract rather than coupling transcription to the editor UI.", es: "Usar una interfaz de comando pequeña con un contrato de salida claro, sin acoplar la transcripción a la interfaz del editor." },
             source: `${repo}/blob/main/setup.sh`,
         },
     ],
     evidence: [
+        { title: { en: "Recording tests", es: "Pruebas de grabación" }, description: { en: "Eight cases with simulated audio run on macOS 15 and 26 with GitHub Actions. They do not cover real microphones or room noise.", es: "Ocho casos con audio simulado se ejecutan en macOS 15 y 26 con GitHub Actions. No cubren micrófonos reales ni el ruido de una habitación." }, url: `${repo}/actions` },
         { title: { en: "Source & setup", es: "Código e instalación" }, description: { en: "Recording, transcription and installation are available in the public repository.", es: "Grabación, transcripción e instalación disponibles en el repositorio público." }, url: repo },
         { title: { en: "Integration check", es: "Prueba de integración" }, description: { en: "The documented test transcribes a committed audio fixture. It needs a Groq key and network access.", es: "La prueba documentada transcribe un audio versionado. Requiere una clave de Groq y acceso a la red." }, url: `${repo}#run-the-test-suite` },
     ],

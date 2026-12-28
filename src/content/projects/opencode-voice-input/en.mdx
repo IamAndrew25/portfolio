@@ -14,18 +14,30 @@ The engineering challenge was the handoff: deciding when recording ends, handlin
 
 `voz.ts` orchestrates recording and transcription. Progress messages go to `stderr`; the transcript goes to `stdout`. The `/voz` command can consume that output without filtering out log messages.
 
-### Make recording conditions explicit
+### Measure voice, not peaks
 
-ffmpeg captures mono audio at 16 kHz. Silence detection uses a −35 dB threshold and a three-second window, with an initial four-second guard. These are configuration choices, not measured latency or quality claims.
+The first version stopped recording when ffmpeg reported silence. It worked in some attempts and hung in others, even in a quiet room.
+
+Recording the room in parallel showed why: ffmpeg's silence filter reacts to single peaks, so one click or key press restarted the countdown. With bad luck, the recording never reached enough silence to stop.
+
+The fix was to measure the average level every 100 ms and require two consecutive loud measurements before counting them as voice. In a simulated recording with a click every three seconds, the peak-based version never stopped; the new one stopped after four seconds of silence.
+
+The same measurement solved a second problem: when nobody spoke, Whisper invented a phrase that was sent as a prompt. Now, without voice, nothing is transcribed.
+
+### Show what is happening
+
+OpenCode does not display a command's messages while it runs. A small plugin reads the current state and shows when the tool is listening, transcribing or has failed.
 
 <h2 id="validation">What can be verified</h2>
 
-The public repository contains the recording orchestrator, transcription adapter, command installer and setup documentation. Its integration test sends the committed `voz.wav` fixture to Groq and checks the Spanish transcript.
+Eight recording tests replace the microphone with simulated audio: short phrases, pauses, late starts, clicks, constant noise, no speech and interruptions. GitHub Actions runs them on macOS 15 and 26 for every pull request.
 
-That test depends on network access and an API key. It verifies one fixture against the service; it does not establish accuracy across speakers, accents or noisy environments. No speed improvement or transcription-accuracy benchmark is claimed here.
+A separate integration test sends the committed `voz.wav` fixture to Groq and checks the Spanish transcript.
+
+The integration test depends on network access and an API key. It verifies one fixture against the service; it does not establish accuracy across speakers, accents or noisy environments. No speed improvement or transcription-accuracy benchmark is claimed here.
 
 <h2 id="next">Limits & next steps</h2>
 
-The current recording path uses macOS `avfoundation` and a configurable microphone index. Transcription depends on an external service, its rate limits and the network. Audio is sent to Groq rather than processed entirely on-device.
+The supported setup is a Mac with Apple Silicon and macOS 15 or later. The voice level was adjusted with two microphones, and loud constant noise can extend a recording up to the five-minute limit. Transcription depends on an external service, its rate limits and the network. Audio is sent to Groq rather than processed entirely on-device.
 
-Useful next steps are broader audio fixtures, bounded request timeouts, cleanup on failure and a more portable recording adapter. The portfolio's interactive diagram explains the existing implementation; it does not record audio or call the model.
+Useful next steps are Windows support, a language setting, bounded request timeouts and tests with more microphones. The project is open source under the MIT license, so anyone can adapt it or propose changes. The portfolio's interactive diagram explains the existing implementation; it does not record audio or call the model.

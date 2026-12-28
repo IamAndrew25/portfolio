@@ -30,6 +30,7 @@ export interface Project {
     readonly repository:
         | { readonly visibility: "public"; readonly url: string }
         | { readonly visibility: "private" | "unavailable" };
+    readonly openSource?: { readonly license: string; readonly version: string; readonly url: string };
     readonly demo?: string;
     readonly views?: readonly {
         readonly src: string;
