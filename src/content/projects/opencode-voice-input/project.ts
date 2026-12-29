@@ -19,7 +19,7 @@ export const voiceProject = {
     role: { en: "Design & implementation", es: "Diseño e implementación" },
     stack: ["TypeScript", "Groq Whisper", "ffmpeg", "Node.js"],
     repository: { visibility: "public", url: repo },
-    openSource: { license: "MIT", version: "1.1.0", url: `${repo}/releases/tag/v1.1.0` },
+    openSource: { license: "MIT", version: "1.2.0", url: `${repo}/releases/tag/v1.2.0` },
     xyz: {
         outcome: { en: "Turned microphone recordings into prompts inside OpenCode.", es: "Convertí grabaciones del micrófono en prompts dentro de OpenCode." },
         evidence: { en: "A public release, eight recording tests on two macOS versions and an integration test against Groq.", es: "Una versión pública, ocho pruebas de grabación en dos versiones de macOS y una prueba de integración contra Groq." },
@@ -30,13 +30,13 @@ export const voiceProject = {
             id: "capture", title: { en: "Capture", es: "Captura" }, tool: "ffmpeg · WAV",
             description: { en: "ffmpeg records the microphone selected in macOS settings as mono, 16 kHz PCM audio.", es: "ffmpeg graba el micrófono elegido en los ajustes de macOS como audio PCM mono a 16 kHz." },
             decision: { en: "Use a dedicated audio tool; keep recording orchestration separate from the transcription API.", es: "Usar una herramienta especializada en audio y separar la grabación de la API de transcripción." },
-            source: `${repo}/blob/main/voz.ts`,
+            source: `${repo}/blob/main/voice.ts`,
         },
         {
             id: "silence", title: { en: "Detect silence", es: "Detectar silencio" }, tool: "−42 dB · 4 s",
             description: { en: "The average level is measured every 100 ms. Four seconds without voice end the recording.", es: "Se mide el volumen medio cada 100 ms. Cuatro segundos sin voz detienen la grabación." },
             decision: { en: "Use average level instead of peaks, so a click or a key press does not count as speech.", es: "Usar el volumen medio en vez de los picos, para que un chasquido o una tecla no cuenten como voz." },
-            source: `${repo}/blob/main/voz.ts`,
+            source: `${repo}/blob/main/voice.ts`,
         },
         {
             id: "transcribe", title: { en: "Transcribe", es: "Transcribir" }, tool: "Groq · Whisper",
@@ -46,7 +46,7 @@ export const voiceProject = {
         },
         {
             id: "prompt", title: { en: "Deliver prompt", es: "Entregar prompt" }, tool: "stdout → OpenCode",
-            description: { en: "The /voz command passes the transcript to OpenCode. A small plugin shows on screen when it is listening or transcribing.", es: "El comando /voz entrega la transcripción a OpenCode. Un plugin pequeño muestra en pantalla cuándo está escuchando o transcribiendo." },
+            description: { en: "The /voice command passes the transcript to OpenCode. A small plugin shows on screen when it is listening or transcribing.", es: "El comando /voice entrega la transcripción a OpenCode. Un plugin pequeño muestra en pantalla cuándo está escuchando o transcribiendo." },
             decision: { en: "Use a small command interface with a clear output contract rather than coupling transcription to the editor UI.", es: "Usar una interfaz de comando pequeña con un contrato de salida claro, sin acoplar la transcripción a la interfaz del editor." },
             source: `${repo}/blob/main/setup.sh`,
         },

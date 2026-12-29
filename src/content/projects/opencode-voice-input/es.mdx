@@ -12,7 +12,7 @@ El reto de ingeniería estaba en la integración: decidir cuándo terminar la gr
 
 ### Usar la terminal como contrato
 
-`voz.ts` coordina grabación y transcripción. Los mensajes de progreso van a `stderr`; el texto transcrito va a `stdout`. El comando `/voz` consume esa salida sin tener que filtrar mensajes de registro.
+`voice.ts` coordina grabación y transcripción. Los mensajes de progreso van a `stderr`; el texto transcrito va a `stdout`. El comando `/voice` consume esa salida sin tener que filtrar mensajes de registro.
 
 ### Medir la voz, no los picos
 
@@ -32,7 +32,7 @@ OpenCode no muestra los mensajes de un comando mientras se ejecuta. Un plugin pe
 
 Ocho pruebas de grabación sustituyen el micrófono por audio simulado: frases cortas, pausas, inicios tardíos, chasquidos, ruido constante, ausencia de voz e interrupciones. GitHub Actions las ejecuta en macOS 15 y 26 con cada pull request.
 
-Otra prueba, de integración, envía el audio versionado `voz.wav` a Groq y comprueba la transcripción en español.
+Otra prueba, de integración, envía el audio versionado `voice.wav` a Groq y comprueba la transcripción en español.
 
 La prueba de integración requiere red y una clave de API. Verifica un audio contra el servicio; no demuestra precisión para todos los hablantes, acentos o entornos ruidosos. Aquí no se atribuye una mejora de velocidad ni un benchmark de precisión.
 

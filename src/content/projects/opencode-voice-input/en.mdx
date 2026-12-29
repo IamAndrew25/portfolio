@@ -12,7 +12,7 @@ The engineering challenge was the handoff: deciding when recording ends, handlin
 
 ### Use the terminal as a contract
 
-`voz.ts` orchestrates recording and transcription. Progress messages go to `stderr`; the transcript goes to `stdout`. The `/voz` command can consume that output without filtering out log messages.
+`voice.ts` orchestrates recording and transcription. Progress messages go to `stderr`; the transcript goes to `stdout`. The `/voice` command can consume that output without filtering out log messages.
 
 ### Measure voice, not peaks
 
@@ -32,7 +32,7 @@ OpenCode does not display a command's messages while it runs. A small plugin rea
 
 Eight recording tests replace the microphone with simulated audio: short phrases, pauses, late starts, clicks, constant noise, no speech and interruptions. GitHub Actions runs them on macOS 15 and 26 for every pull request.
 
-A separate integration test sends the committed `voz.wav` fixture to Groq and checks the Spanish transcript.
+A separate integration test sends the committed `voice.wav` fixture to Groq and checks the Spanish transcript.
 
 The integration test depends on network access and an API key. It verifies one fixture against the service; it does not establish accuracy across speakers, accents or noisy environments. No speed improvement or transcription-accuracy benchmark is claimed here.
 

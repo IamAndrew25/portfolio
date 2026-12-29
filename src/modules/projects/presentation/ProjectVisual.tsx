@@ -28,7 +28,7 @@ export function ProjectVisual({ visual, locale, priority = false }: { visual: Pr
         <figure className="project-visual voice-visual">
             <div className="voice-window" aria-hidden="true">
                 <div className="window-chrome"><span className="window-dots"><i /><i /><i /></span><span>opencode / voice-input</span><span>⌘</span></div>
-                <div className="voice-command"><span>~/workspace</span><p><b>❯</b> /voz<span className="command-cursor" /></p></div>
+                <div className="voice-command"><span>~/workspace</span><p><b>❯</b> /voice<span className="command-cursor" /></p></div>
                 <div className="waveform">{waveform.map((height, index) => <i key={index} style={{ "--bar-height": `${height}%`, "--delay": `${index * 30}ms` } as CSSProperties} />)}</div>
                 <div className="wave-caption"><span>16 kHz / mono</span><span>audio → text</span></div>
                 <div className="transcript"><span>↳</span><div><small>{locale === "en" ? "PROMPT OUTPUT" : "PROMPT DE SALIDA"}</small><p>{locale === "en" ? "An idea. Spoken. Ready to build." : "Una idea. En voz alta. Lista para construir."}</p></div></div>
