@@ -24,6 +24,12 @@ The fix was to measure the average level every 100 ms and require two consecutiv
 
 The same measurement solved a second problem: when nobody spoke, Whisper invented a phrase that was sent as a prompt. Now, without voice, nothing is transcribed.
 
+### One command per language
+
+Early versions always told Whisper that the speech was Spanish, so English came out translated. Automatic detection was not reliable either: it sometimes turned Spanish into English.
+
+The language is now an explicit choice: `/voice` for English and `/voice-es` for Spanish. Both use the same program. Moving from the turbo model to `whisper-large-v3` also reduced wrong words in accented English, at a similar response time in a small local comparison.
+
 ### Show what is happening
 
 OpenCode does not display a command's messages while it runs. A small plugin reads the current state and shows when the tool is listening, transcribing or has failed.
@@ -40,4 +46,4 @@ The integration test depends on network access and an API key. It verifies one f
 
 The supported setup is a Mac with Apple Silicon and macOS 15 or later. The voice level was adjusted with two microphones, and loud constant noise can extend a recording up to the five-minute limit. Transcription depends on an external service, its rate limits and the network. Audio is sent to Groq rather than processed entirely on-device.
 
-Useful next steps are Windows support, a language setting, bounded request timeouts and tests with more microphones. The project is open source under the MIT license, so anyone can adapt it or propose changes. The portfolio's interactive diagram explains the existing implementation; it does not record audio or call the model.
+Useful next steps are Windows support, bounded request timeouts and tests with more microphones. The project is open source under the MIT license, so anyone can adapt it or propose changes. The portfolio's interactive diagram explains the existing implementation; it does not record audio or call the model.

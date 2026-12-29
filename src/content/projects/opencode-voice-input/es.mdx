@@ -24,6 +24,12 @@ La solución fue medir el volumen medio cada 100 ms y exigir dos medidas fuertes
 
 La misma medida resolvió otro problema: cuando nadie hablaba, Whisper inventaba una frase que se enviaba como prompt. Ahora, sin voz, no se transcribe nada.
 
+### Un comando por idioma
+
+Las primeras versiones siempre le indicaban a Whisper que se hablaba en español, así que el inglés salía traducido. La detección automática tampoco era fiable: a veces convertía el español en inglés.
+
+Ahora el idioma se elige de forma explícita: `/voice` para inglés y `/voice-es` para español. Los dos usan el mismo programa. Pasar del modelo turbo a `whisper-large-v3` también redujo las palabras equivocadas en inglés con acento, con un tiempo de respuesta similar en una comparación local pequeña.
+
 ### Mostrar lo que está pasando
 
 OpenCode no muestra los mensajes de un comando mientras se ejecuta. Un plugin pequeño lee el estado actual e indica cuándo la herramienta está escuchando, transcribiendo o ha fallado.
@@ -40,4 +46,4 @@ La prueba de integración requiere red y una clave de API. Verifica un audio con
 
 La configuración compatible es un Mac con Apple Silicon y macOS 15 o posterior. El nivel de voz se ajustó con dos micrófonos, y un ruido fuerte y constante puede alargar la grabación hasta el límite de cinco minutos. La transcripción depende de un servicio externo, sus límites de uso y la conexión. El audio se envía a Groq; no se procesa completamente en el dispositivo.
 
-Las siguientes mejoras serían la compatibilidad con Windows, elegir el idioma, limitar el tiempo de las solicitudes y probar con más micrófonos. El proyecto es open source con licencia MIT, así que cualquiera puede adaptarlo o proponer cambios. El diagrama interactivo del portfolio explica la implementación: no graba audio ni llama al modelo.
+Las siguientes mejoras serían la compatibilidad con Windows, limitar el tiempo de las solicitudes y probar con más micrófonos. El proyecto es open source con licencia MIT, así que cualquiera puede adaptarlo o proponer cambios. El diagrama interactivo del portfolio explica la implementación: no graba audio ni llama al modelo.

@@ -19,7 +19,7 @@ export const voiceProject = {
     role: { en: "Design & implementation", es: "Diseño e implementación" },
     stack: ["TypeScript", "Groq Whisper", "ffmpeg", "Node.js"],
     repository: { visibility: "public", url: repo },
-    openSource: { license: "MIT", version: "1.2.0", url: `${repo}/releases/tag/v1.2.0` },
+    openSource: { license: "MIT", version: "1.3.0", url: `${repo}/releases/tag/v1.3.0` },
     xyz: {
         outcome: { en: "Turned microphone recordings into prompts inside OpenCode.", es: "Convertí grabaciones del micrófono en prompts dentro de OpenCode." },
         evidence: { en: "A public release, eight recording tests on two macOS versions and an integration test against Groq.", es: "Una versión pública, ocho pruebas de grabación en dos versiones de macOS y una prueba de integración contra Groq." },
@@ -40,13 +40,13 @@ export const voiceProject = {
         },
         {
             id: "transcribe", title: { en: "Transcribe", es: "Transcribir" }, tool: "Groq · Whisper",
-            description: { en: "A reusable transcribe(audioPath) function sends the WAV to whisper-large-v3-turbo and returns the text.", es: "La función reutilizable transcribe(audioPath) envía el WAV a whisper-large-v3-turbo y devuelve el texto." },
+            description: { en: "A reusable transcribe(audioPath) function sends only the part with speech to whisper-large-v3 and returns the text.", es: "La función reutilizable transcribe(audioPath) envía solo la parte con voz a whisper-large-v3 y devuelve el texto." },
             decision: { en: "Keep the API boundary independent of OpenCode, propagate HTTP failures and load the key from the environment.", es: "Mantener la API independiente de OpenCode, propagar errores HTTP y cargar la clave desde el entorno." },
             source: `${repo}/blob/main/groq-stt.ts`,
         },
         {
             id: "prompt", title: { en: "Deliver prompt", es: "Entregar prompt" }, tool: "stdout → OpenCode",
-            description: { en: "The /voice command passes the transcript to OpenCode. A small plugin shows on screen when it is listening or transcribing.", es: "El comando /voice entrega la transcripción a OpenCode. Un plugin pequeño muestra en pantalla cuándo está escuchando o transcribiendo." },
+            description: { en: "The /voice (English) and /voice-es (Spanish) commands pass the transcript to OpenCode. A small plugin shows on screen when it is listening or transcribing.", es: "Los comandos /voice (inglés) y /voice-es (español) entregan la transcripción a OpenCode. Un plugin pequeño muestra en pantalla cuándo está escuchando o transcribiendo." },
             decision: { en: "Use a small command interface with a clear output contract rather than coupling transcription to the editor UI.", es: "Usar una interfaz de comando pequeña con un contrato de salida claro, sin acoplar la transcripción a la interfaz del editor." },
             source: `${repo}/blob/main/setup.sh`,
         },
