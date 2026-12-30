@@ -30,6 +30,10 @@ Las primeras versiones siempre le indicaban a Whisper que se hablaba en español
 
 Ahora el idioma se elige de forma explícita: `/voice` para inglés y `/voice-es` para español. Los dos usan el mismo programa. Pasar del modelo turbo a `whisper-large-v3` también redujo las palabras equivocadas en inglés con acento, con un tiempo de respuesta similar en una comparación local pequeña.
 
+### Contar con que la red falle
+
+Una conexión colgada podía dejar el comando esperando sin un final claro. Ahora cada transcripción tiene un límite de 60 segundos. Si falla la conexión o el servidor, se intenta una vez más dentro de ese mismo límite, para que un fallo breve no obligue a repetir todo. Una clave incorrecta o un límite gratuito agotado no se reintentan, porque repetir la solicitud no ayudaría.
+
 ### Mostrar lo que está pasando
 
 OpenCode no muestra los mensajes de un comando mientras se ejecuta. Un plugin pequeño lee el estado actual e indica cuándo la herramienta está escuchando, transcribiendo o ha fallado.
@@ -37,6 +41,8 @@ OpenCode no muestra los mensajes de un comando mientras se ejecuta. Un plugin pe
 <h2 id="validation">Qué se puede verificar</h2>
 
 Ocho pruebas de grabación sustituyen el micrófono por audio simulado: frases cortas, pausas, inicios tardíos, chasquidos, ruido constante, ausencia de voz e interrupciones. GitHub Actions las ejecuta en macOS 15 y 26 con cada pull request.
+
+Otras pruebas sustituyen Groq por un servidor local que no responde, se desconecta o devuelve errores, y comprueban que aparezcan los avisos en pantalla. También se ejecutan en GitHub Actions.
 
 Otra prueba, de integración, envía el audio versionado `voice.wav` a Groq y comprueba la transcripción en español.
 
@@ -46,4 +52,4 @@ La prueba de integración requiere red y una clave de API. Verifica un audio con
 
 La configuración compatible es un Mac con Apple Silicon y macOS 15 o posterior. El nivel de voz se ajustó con dos micrófonos, y un ruido fuerte y constante puede alargar la grabación hasta el límite de cinco minutos. La transcripción depende de un servicio externo, sus límites de uso y la conexión. El audio se envía a Groq; no se procesa completamente en el dispositivo.
 
-Las siguientes mejoras serían la compatibilidad con Windows, limitar el tiempo de las solicitudes y probar con más micrófonos. El proyecto es open source con licencia MIT, así que cualquiera puede adaptarlo o proponer cambios. El diagrama interactivo del portfolio explica la implementación: no graba audio ni llama al modelo.
+Las siguientes mejoras serían la compatibilidad con Windows y probar con más micrófonos. El proyecto es open source con licencia MIT, así que cualquiera puede adaptarlo o proponer cambios. El diagrama interactivo del portfolio explica la implementación: no graba audio ni llama al modelo.

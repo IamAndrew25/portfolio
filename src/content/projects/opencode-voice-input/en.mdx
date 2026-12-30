@@ -30,6 +30,10 @@ Early versions always told Whisper that the speech was Spanish, so English came 
 
 The language is now an explicit choice: `/voice` for English and `/voice-es` for Spanish. Both use the same program. Moving from the turbo model to `whisper-large-v3` also reduced wrong words in accented English, at a similar response time in a small local comparison.
 
+### Expect the network to fail
+
+A stalled connection could leave the command waiting with no clear end. Each transcription now has a 60-second limit. If the connection or the server fails, it is tried once more within that same limit, so a brief failure does not force the user to repeat everything. A wrong key or an exhausted free limit is not retried, because repeating the request would not help.
+
 ### Show what is happening
 
 OpenCode does not display a command's messages while it runs. A small plugin reads the current state and shows when the tool is listening, transcribing or has failed.
@@ -37,6 +41,8 @@ OpenCode does not display a command's messages while it runs. A small plugin rea
 <h2 id="validation">What can be verified</h2>
 
 Eight recording tests replace the microphone with simulated audio: short phrases, pauses, late starts, clicks, constant noise, no speech and interruptions. GitHub Actions runs them on macOS 15 and 26 for every pull request.
+
+Other tests replace Groq with a local server that never answers, disconnects or returns errors, and check that the on-screen notices appear. They also run on GitHub Actions.
 
 A separate integration test sends the committed `voice.wav` fixture to Groq and checks the Spanish transcript.
 
@@ -46,4 +52,4 @@ The integration test depends on network access and an API key. It verifies one f
 
 The supported setup is a Mac with Apple Silicon and macOS 15 or later. The voice level was adjusted with two microphones, and loud constant noise can extend a recording up to the five-minute limit. Transcription depends on an external service, its rate limits and the network. Audio is sent to Groq rather than processed entirely on-device.
 
-Useful next steps are Windows support, bounded request timeouts and tests with more microphones. The project is open source under the MIT license, so anyone can adapt it or propose changes. The portfolio's interactive diagram explains the existing implementation; it does not record audio or call the model.
+Useful next steps are Windows support and tests with more microphones. The project is open source under the MIT license, so anyone can adapt it or propose changes. The portfolio's interactive diagram explains the existing implementation; it does not record audio or call the model.

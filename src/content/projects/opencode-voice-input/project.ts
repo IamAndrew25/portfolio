@@ -19,7 +19,7 @@ export const voiceProject = {
     role: { en: "Design & implementation", es: "Diseño e implementación" },
     stack: ["TypeScript", "Groq Whisper", "ffmpeg", "Node.js"],
     repository: { visibility: "public", url: repo },
-    openSource: { license: "MIT", version: "1.3.0", url: `${repo}/releases/tag/v1.3.0` },
+    openSource: { license: "MIT", version: "1.3.1", url: `${repo}/releases/tag/v1.3.1` },
     xyz: {
         outcome: { en: "Turned microphone recordings into prompts inside OpenCode.", es: "Convertí grabaciones del micrófono en prompts dentro de OpenCode." },
         evidence: { en: "A public release, eight recording tests on two macOS versions and an integration test against Groq.", es: "Una versión pública, ocho pruebas de grabación en dos versiones de macOS y una prueba de integración contra Groq." },
@@ -41,7 +41,7 @@ export const voiceProject = {
         {
             id: "transcribe", title: { en: "Transcribe", es: "Transcribir" }, tool: "Groq · Whisper",
             description: { en: "A reusable transcribe(audioPath) function sends only the part with speech to whisper-large-v3 and returns the text.", es: "La función reutilizable transcribe(audioPath) envía solo la parte con voz a whisper-large-v3 y devuelve el texto." },
-            decision: { en: "Keep the API boundary independent of OpenCode, propagate HTTP failures and load the key from the environment.", es: "Mantener la API independiente de OpenCode, propagar errores HTTP y cargar la clave desde el entorno." },
+            decision: { en: "Keep the API boundary independent of OpenCode, wait at most 60 seconds and retry a failed connection once.", es: "Mantener la API independiente de OpenCode, esperar como máximo 60 segundos y reintentar una vez si falla la conexión." },
             source: `${repo}/blob/main/groq-stt.ts`,
         },
         {
