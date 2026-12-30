@@ -19,10 +19,10 @@ export const voiceProject = {
     role: { en: "Design & implementation", es: "Diseño e implementación" },
     stack: ["TypeScript", "Groq Whisper", "ffmpeg", "Node.js"],
     repository: { visibility: "public", url: repo },
-    openSource: { license: "MIT", version: "1.3.1", url: `${repo}/releases/tag/v1.3.1` },
+    openSource: { license: "MIT", version: "1.4.0", url: `${repo}/releases/tag/v1.4.0` },
     xyz: {
         outcome: { en: "Turned microphone recordings into prompts inside OpenCode.", es: "Convertí grabaciones del micrófono en prompts dentro de OpenCode." },
-        evidence: { en: "A public release, eight recording tests on two macOS versions and an integration test against Groq.", es: "Una versión pública, ocho pruebas de grabación en dos versiones de macOS y una prueba de integración contra Groq." },
+        evidence: { en: "A public release, twelve recording tests on two macOS versions and an integration test against Groq.", es: "Una versión pública, doce pruebas de grabación en dos versiones de macOS y una prueba de integración contra Groq." },
         approach: { en: "Separated audio capture, speech transcription and command integration in TypeScript.", es: "Separé captura de audio, transcripción e integración del comando en TypeScript." },
     },
     stages: [
@@ -46,13 +46,13 @@ export const voiceProject = {
         },
         {
             id: "prompt", title: { en: "Deliver prompt", es: "Entregar prompt" }, tool: "stdout → OpenCode",
-            description: { en: "The /voice (English) and /voice-es (Spanish) commands pass the transcript to OpenCode. A small plugin shows on screen when it is listening or transcribing.", es: "Los comandos /voice (inglés) y /voice-es (español) entregan la transcripción a OpenCode. Un plugin pequeño muestra en pantalla cuándo está escuchando o transcribiendo." },
+            description: { en: "The /voice (English) and /voice-es (Spanish) commands pass the transcript to OpenCode. Two small plugins show the current state on screen and cancel with Esc.", es: "Los comandos /voice (inglés) y /voice-es (español) entregan la transcripción a OpenCode. Dos plugins pequeños muestran el estado en pantalla y cancelan con Esc." },
             decision: { en: "Use a small command interface with a clear output contract rather than coupling transcription to the editor UI.", es: "Usar una interfaz de comando pequeña con un contrato de salida claro, sin acoplar la transcripción a la interfaz del editor." },
             source: `${repo}/blob/main/setup.sh`,
         },
     ],
     evidence: [
-        { title: { en: "Recording tests", es: "Pruebas de grabación" }, description: { en: "Eight cases with simulated audio run on macOS 15 and 26 with GitHub Actions. They do not cover real microphones or room noise.", es: "Ocho casos con audio simulado se ejecutan en macOS 15 y 26 con GitHub Actions. No cubren micrófonos reales ni el ruido de una habitación." }, url: `${repo}/actions` },
+        { title: { en: "Recording tests", es: "Pruebas de grabación" }, description: { en: "Twelve cases with simulated audio run on macOS 15 and 26 with GitHub Actions. They do not cover real microphones or room noise.", es: "Doce casos con audio simulado se ejecutan en macOS 15 y 26 con GitHub Actions. No cubren micrófonos reales ni el ruido de una habitación." }, url: `${repo}/actions` },
         { title: { en: "Source & setup", es: "Código e instalación" }, description: { en: "Recording, transcription and installation are available in the public repository.", es: "Grabación, transcripción e instalación disponibles en el repositorio público." }, url: repo },
         { title: { en: "Integration check", es: "Prueba de integración" }, description: { en: "The documented test transcribes a committed audio fixture. It needs a Groq key and network access.", es: "La prueba documentada transcribe un audio versionado. Requiere una clave de Groq y acceso a la red." }, url: `${repo}#run-the-test-suite` },
     ],

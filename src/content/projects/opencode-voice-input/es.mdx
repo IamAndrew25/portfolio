@@ -38,11 +38,17 @@ Una conexión colgada podía dejar el comando esperando sin un final claro. Ahor
 
 OpenCode no muestra los mensajes de un comando mientras se ejecuta. Un plugin pequeño lee el estado actual e indica cuándo la herramienta está escuchando, transcribiendo o ha fallado.
 
+### No enviar nada por accidente
+
+Probar la herramienta con un micrófono real mostró un fallo: pulsar Esc no detenía la grabación y, un momento después, se enviaba como prompt un "Thank you" inventado. OpenCode desactiva Esc mientras se ejecuta un comando, y Whisper puede inventar texto a partir del ruido de fondo.
+
+Ahora un segundo plugin captura la tecla Esc solo mientras la herramienta graba o transcribe. Apaga el micrófono y no se envía nada. También se descartan las frases que Whisper suele inventar cuando llegan solas. A cambio, un "Gracias" real dicho solo tampoco se envía.
+
 <h2 id="validation">Qué se puede verificar</h2>
 
-Ocho pruebas de grabación sustituyen el micrófono por audio simulado: frases cortas, pausas, inicios tardíos, chasquidos, ruido constante, ausencia de voz e interrupciones. GitHub Actions las ejecuta en macOS 15 y 26 con cada pull request.
+Doce pruebas de grabación sustituyen el micrófono por audio simulado: frases cortas, pausas, inicios tardíos, chasquidos, ruido constante, ausencia de voz, cancelaciones y frases inventadas. GitHub Actions las ejecuta en macOS 15 y 26 con cada pull request.
 
-Otras pruebas sustituyen Groq por un servidor local que no responde, se desconecta o devuelve errores, y comprueban que aparezcan los avisos en pantalla. También se ejecutan en GitHub Actions.
+Otras pruebas sustituyen Groq por un servidor local que no responde, se desconecta o devuelve errores, y comprueban los avisos en pantalla, la tecla Esc y que una grabación cancelada no se envíe. También se ejecutan en GitHub Actions.
 
 Otra prueba, de integración, envía el audio versionado `voice.wav` a Groq y comprueba la transcripción en español.
 
